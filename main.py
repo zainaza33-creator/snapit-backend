@@ -19,10 +19,13 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Load the model
+# Load the model explicitly on the CPU
 checkpoint = "./checkpoints/sam2.1_hiera_small.pt"
 model_cfg = "configs/sam2.1/sam2.1_hiera_s.yaml"
-predictor = SAM2ImagePredictor(build_sam2(model_cfg, checkpoint))
+
+# THE FIX IS HERE: Adding device="cpu" prevents the CUDA/NVIDIA error
+sam_model = build_sam2(model_cfg, checkpoint, device="cpu")
+predictor = SAM2ImagePredictor(sam_model)
 
 @app.get("/")
 def read_root():
