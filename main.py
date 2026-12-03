@@ -54,3 +54,8 @@ async def segment(image: UploadFile = File(...), points: str = Form(...)):
     # Return the mask as a list of 0s and 1s, and the confidence score
     mask = masks[0].astype(np.uint8)
     return {"mask": mask.tolist(), "score": float(scores[0])}
+
+# 👇 THIS MUST BE AT THE VERY BOTTOM, WITH NO INDENTATION 👇
+if __name__ == "__main__":
+    import uvicorn
+    uvicorn.run(app, host="0.0.0.0", port=8000)

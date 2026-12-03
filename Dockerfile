@@ -21,4 +21,4 @@ RUN mkdir -p checkpoints && \
     wget -q -P checkpoints/ https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_small.pt
 
 # Run the app
-CMD uvicorn main:app --host 0.0.0.0 --port ${PORT:-8000}
+CMD ["python", "main.py"]
